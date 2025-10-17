@@ -1,0 +1,223 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="number"></div>
+    <div id="kvadrat"></div>
+    <div id="boys"></div>
+    <span id="count">0</span>
+    <div id="student"></div>
+
+    <script src="script.js"></script>
+</body>
+</html> -->
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор пользователей</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    #users {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .name {
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .adult {
+      color: green;
+    }
+    .minor {
+      color: red;
+    }
+    button {
+      display: block;
+      margin: 0 auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Список пользователей</h1>
+  <button id="filter-btn">Показать только взрослых</button>
+  <div id="users"></div>
+
+  <script>
+    
+    let users = [
+      {name: "Айпери", age: 19, city: "Бишкек"},
+      {name: "Мирхат", age: 16, city: "Ош"},
+      {name: "Иман", age: 21, city: "Каракол"},
+      {name: "Алина", age: 17, city: "Нарын"},
+      {name: "Бекзат", age: 23, city: "Талас"},
+      {name: "Нурислам", age: 15, city: "Бишкек"},
+      {name: "Темирлан", age: 25, city: "Ош"},
+      {name: "Амина", age: 18, city: "Кара-Балта"},
+      {name: "Азат", age: 20, city: "Балыкчы"},
+      {name: "Жибек", age: 14, city: "Кызыл-Кыя"},
+    ];
+
+    const usersContainer = document.getElementById("users");
+    const filterBtn = document.getElementById("filter-btn");
+    let showAdultsOnly = false;
+
+
+    function renderUsers(list) {
+      usersContainer.innerHTML = list.map(user => `
+        <div class="card">
+          <div class="name ${user.age > 18 ? 'adult' : 'minor'}">${user.name}</div>
+          <div>Возраст: ${user.age}</div>
+          <div>Город: ${user.city}</div>
+        </div>
+      `).join("");
+    }
+
+    
+    renderUsers(users);
+
+    
+    filterBtn.addEventListener("click", () => {
+      showAdultsOnly = !showAdultsOnly;
+      if (showAdultsOnly) {
+        const adults = users.filter(user => user.age > 18);
+        renderUsers(adults);
+        filterBtn.textContent = "Показать всех";
+      } else {
+        renderUsers(users);
+        filterBtn.textContent = "Показать только взрослых";
+      }
+    });
+  </script>
+</body>
+</html>
+ -->
+
+
+
+
+
+ 
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Умный калькулятор</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: inline-block;
+      min-width: 250px;
+    }
+    p {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+    .sum { color: #28a745; }
+    .diff { color: #dc3545; }
+    .mult { color: #007bff; }
+  </style>
+</head>
+<body>
+  <h1>🧮 Умный калькулятор</h1>
+  <p>Нажми:</p>
+  <ul style="list-style:none;">
+    <li><b>1</b> — Сложение</li>
+    <li><b>2</b> — Вычитание</li>
+    <li><b>3</b> — Умножение</li>
+    <li><b>4</b> — Очистить результаты</li>
+  </ul>
+
+  <div id="result"></div>
+
+  <script>
+    const resultDiv = document.getElementById('result');
+
+    document.addEventListener('keydown', (event) => {
+      if (event.keyCode === 49) { // 1 → сумма
+        let a = +prompt("Введите первое число:");
+        let b = +prompt("Введите второе число:");
+        let sum = a + b;
+        resultDiv.innerHTML += `<p class="sum">Сумма: ${a} + ${b} = ${sum}</p>`;
+      }
+
+      else if (event.keyCode === 50) { // 2 → разность
+        let a = +prompt("Введите первое число:");
+        let b = +prompt("Введите второе число:");
+        let diff = a - b;
+        resultDiv.innerHTML += `<p class="diff">Разность: ${a} - ${b} = ${diff}</p>`;
+      }
+
+      else if (event.keyCode === 51) { // 3 → умножение
+        let a = +prompt("Введите первое число:");
+        let b = +prompt("Введите второе число:");
+        let mult = a * b;
+        resultDiv.innerHTML += `<p class="mult">Произведение: ${a} × ${b} = ${mult}</p>`;
+      }
+
+      else if (event.keyCode === 52) { // 4 → очистить
+        resultDiv.innerHTML = "";
+      }
+    });
+  </script>
+</body>
+</html> -->
